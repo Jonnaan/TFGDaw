@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noticias — LOEWE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+  <style>
+    .news-hero {
+      padding-top: calc(var(--nav-h) + clamp(60px,8vw,100px));
+      padding-bottom: clamp(60px,8vw,100px);
+      padding-left: clamp(20px,6vw,100px);
+      padding-right: clamp(20px,6vw,100px);
+      background: var(--chocolate);
+      color: var(--crema);
+    }
+    .news-hero .section-title { color: var(--crema); }
+    .news-hero .section-title em { color: var(--terracota); }
+    .news-hero .divider { background: var(--terracota); }
+
+    .news-filters {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      padding: 32px clamp(20px,6vw,100px);
+      background: var(--crema-lt);
+      border-bottom: 1px solid var(--crema-dk);
+    }
+
+    .news-section { padding: var(--section-pad) clamp(20px,6vw,100px); }
+
+    .news-featured {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: clamp(24px,3vw,48px);
+      margin-bottom: clamp(40px,6vw,80px);
+    }
+    @media(max-width:768px){ .news-featured { grid-template-columns:1fr; } }
+
+    .news-featured-card {
+      position: relative; overflow: hidden;
+    }
+    .news-featured-card .journal-img-wrap { aspect-ratio:16/9; margin-bottom:0; }
+    .news-featured-card .nfc-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(62,39,35,.8), transparent 50%);
+    }
+    .news-featured-card .nfc-content {
+      position: absolute; bottom:0; left:0; right:0;
+      padding: clamp(20px,3vw,36px);
+      color: var(--blanco);
+    }
+    .news-featured-card .nfc-content .journal-meta { color: var(--crema); }
+    .news-featured-card .nfc-content .journal-title {
+      font-size: clamp(20px,2.5vw,30px);
+      color: var(--blanco); margin-bottom: 12px;
+    }
+    .news-featured-card .nfc-content .journal-link {
+      color: var(--crema); border-color: rgba(229,211,179,.4);
+    }
+
+    .news-secondary { display: flex; flex-direction: column; gap: 0; }
+    .news-side-item {
+      display: grid; grid-template-columns: 140px 1fr;
+      gap: 20px; padding: 20px 0;
+      border-bottom: 1px solid var(--crema-dk);
+      align-items: start;
+    }
+    .news-side-item:first-child { padding-top: 0; }
+    .nsi-img { aspect-ratio:4/3; overflow:hidden; }
+    .nsi-img img { height:100%; transition: transform .8s var(--ease-expo); }
+    .news-side-item:hover .nsi-img img { transform: scale(1.08); }
+    .nsi-meta { font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--terracota); margin-bottom:6px; }
+    .nsi-title {
+      font-family: var(--font-serif);
+      font-size: clamp(15px,1.5vw,18px);
+      color: var(--chocolate); line-height:1.3;
+      margin-bottom: 8px;
+    }
+    .nsi-link {
+      font-size: 10px; letter-spacing:.18em; text-transform:uppercase;
+      color: var(--chocolate-lt); border-bottom: 1px solid var(--crema-dk);
+      padding-bottom: 1px; display:inline-block;
+      transition: color .3s;
+    }
+    .nsi-link:hover { color: var(--terracota); }
+  </style>
+</head>
+<body>
+
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <nav class="site-nav scrolled">
+    <a href="../index.html" class="nav-logo">L<span>O</span>EWE</a>
+    <ul class="nav-links">
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="historia.html">La Firma</a></li>
+      <li><a href="noticias.html" style="color:var(--terracota)">Noticias</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon-btn"><i class="ph ph-magnifying-glass"></i></button>
+      <a href="cuenta.html" class="nav-icon-btn"><i class="ph ph-user"></i></a>
+      <button class="nav-icon-btn"><i class="ph ph-heart"></i></button>
+      <button class="nav-icon-btn"><i class="ph ph-shopping-bag"></i></button>
+      <button class="nav-burger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="../index.html">Inicio</a><div class="mobile-menu-line"></div>
+    <a href="catalogo.html">Catálogo</a><div class="mobile-menu-line"></div>
+    <a href="historia.html">La Firma</a><div class="mobile-menu-line"></div>
+    <a href="noticias.html">Noticias</a><div class="mobile-menu-line"></div>
+    <a href="contacto.html">Contacto</a>
+  </div>
+
+  <main>
+
+    <section class="news-hero">
+      <p style="font-size:10px; letter-spacing:.35em; text-transform:uppercase; color:var(--terracota); margin-bottom:16px;">Journal</p>
+      <h1 class="section-title">Mundo &amp; <em>Cultura</em></h1>
+      <div class="divider"></div>
+      <p class="section-body" style="color:rgba(229,211,179,.65);">Noticias, pasarela, arte y artesanía desde el universo LOEWE.</p>
+    </section>
+
+    <div class="news-filters">
+      <button class="filter-btn active" data-cat="all">Todo</button>
+      <button class="filter-btn" data-cat="pasarela">Pasarela</button>
+      <button class="filter-btn" data-cat="fundacion">Fundación</button>
+      <button class="filter-btn" data-cat="artesania">Artesanía</button>
+      <button class="filter-btn" data-cat="tiendas">Tiendas</button>
+    </div>
+
+    <section class="news-section">
+
+      <!-- Featured -->
+      <div class="news-featured">
+
+        <article class="news-featured-card reveal">
+          <div class="journal-img-wrap">
+            <img class="journal-img"
+                 src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=900&q=80&auto=format"
+                 alt="Desfile OI 2025" loading="eager" />
+          </div>
+          <div class="nfc-overlay"></div>
+          <div class="nfc-content">
+            <div class="journal-meta"><span>Pasarela</span><span class="journal-dot"></span><span>14 Oct 2025</span></div>
+            <h2 class="journal-title">OI 2025: el regreso a la raíz en el Gran Palais de París</h2>
+            <a href="#" class="journal-link">Leer más <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 4h10M7 1l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+          </div>
+        </article>
+
+        <div class="news-secondary reveal" data-delay="100">
+
+          <article class="news-side-item">
+            <div class="nsi-img">
+              <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=400&q=75&auto=format" alt="Fundación" loading="lazy" />
+            </div>
+            <div>
+              <p class="nsi-meta">Fundación · 02 Oct 2025</p>
+              <h3 class="nsi-title">LOEWE Foundation: el textil contemporáneo como lenguaje universal</h3>
+              <a href="#" class="nsi-link">Leer más</a>
+            </div>
+          </article>
+
+          <article class="news-side-item">
+            <div class="nsi-img">
+              <img src="https://images.unsplash.com/photo-1604871000636-074fa5117945?w=400&q=75&auto=format" alt="Taller" loading="lazy" />
+            </div>
+            <div>
+              <p class="nsi-meta">Artesanía · 18 Sep 2025</p>
+              <h3 class="nsi-title">Los maestros del cuero: dentro del taller centenario de LOEWE</h3>
+              <a href="#" class="nsi-link">Leer más</a>
+            </div>
+          </article>
+
+          <article class="news-side-item">
+            <div class="nsi-img">
+              <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&q=75&auto=format" alt="Boutique" loading="lazy" />
+            </div>
+            <div>
+              <p class="nsi-meta">Tiendas · 05 Sep 2025</p>
+              <h3 class="nsi-title">Nueva boutique en Tokio: arquitectura orgánica en el corazón de Aoyama</h3>
+              <a href="#" class="nsi-link">Leer más</a>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+
+      <!-- Grid completa -->
+      <h2 class="section-title reveal" style="margin-bottom:40px;">Todas las <em>noticias</em></h2>
+      <div class="journal-grid" data-stagger>
+
+        <article class="journal-card">
+          <div class="journal-img-wrap">
+            <img class="journal-img" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80&auto=format" alt="Noticia 1" loading="lazy" />
+          </div>
+          <div class="journal-meta"><span>Pasarela</span><span class="journal-dot"></span><span>28 Ago 2025</span></div>
+          <h3 class="journal-title">Primavera-Verano 2026: naturaleza líquida y geometría orgánica</h3>
+          <p class="journal-excerpt">Un adelanto de la próxima colección verano revela una LOEWE más fluida que nunca, con pieles que parecen beber agua y tejidos que evocan el espejo de los ríos castellanos.</p>
+          <a href="#" class="journal-link">Leer más <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 4h10M7 1l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+        </article>
+
+        <article class="journal-card">
+          <div class="journal-img-wrap">
+            <img class="journal-img" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80&auto=format" alt="Noticia 2" loading="lazy" />
+          </div>
+          <div class="journal-meta"><span>Colaboraciones</span><span class="journal-dot"></span><span>12 Ago 2025</span></div>
+          <h3 class="journal-title">LOEWE x Suna Fujita: la cerámica japonesa como inspiración para el bolso Squeeze</h3>
+          <p class="journal-excerpt">Una nueva colaboración con la ceramista Suna Fujita reimagina el icónico Squeeze Bag con las texturas y colores de la cerámica de fuego tradicional japonesa.</p>
+          <a href="#" class="journal-link">Leer más <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 4h10M7 1l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+        </article>
+
+        <article class="journal-card">
+          <div class="journal-img-wrap">
+            <img class="journal-img" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80&auto=format" alt="Noticia 3" loading="lazy" />
+          </div>
+          <div class="journal-meta"><span>Artesanía</span><span class="journal-dot"></span><span>30 Jul 2025</span></div>
+          <h3 class="journal-title">Premio de Artesanía LOEWE Foundation 2025: los vencedores</h3>
+          <p class="journal-excerpt">La Fundación LOEWE anuncia los ganadores de su renombrado premio de artesanía, reconociendo a maestros del tejido, la cerámica y el trabajo del cuero de cinco continentes.</p>
+          <a href="#" class="journal-link">Leer más <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 4h10M7 1l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <section class="newsletter section-pad" style="background:var(--crema); padding-top:60px; padding-bottom:60px;">
+    <div class="reveal">
+      <span class="section-eyebrow">Newsletter</span>
+      <h2 class="section-title" style="margin-bottom:20px;">Recibe el <em>Journal</em></h2>
+    </div>
+    <form class="nl-form reveal" data-delay="80" novalidate>
+      <input type="email" class="nl-input" placeholder="Tu correo electrónico" required />
+      <button type="submit" class="nl-btn">Suscribirme</button>
+    </form>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <a href="../index.html" class="footer-logo">L<span>O</span>EWE</a>
+        <p class="footer-tagline">"La artesanía es el puente<br>entre el tiempo y la belleza."</p>
+        <nav class="footer-social">
+          <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          <a href="#" aria-label="X"><i class="ph ph-x-logo"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="ph ph-pinterest-logo"></i></a>
+        </nav>
+      </div>
+      <div><p class="footer-col-title">Colecciones</p>
+        <ul class="footer-links"><li><a href="catalogo.html">Mujer</a></li><li><a href="catalogo.html">Hombre</a></li><li><a href="catalogo.html">Bolsos</a></li></ul></div>
+      <div><p class="footer-col-title">La Firma</p>
+        <ul class="footer-links"><li><a href="historia.html">Historia</a></li><li><a href="noticias.html">Noticias</a></li></ul></div>
+      <div><p class="footer-col-title">Asistencia</p>
+        <ul class="footer-links"><li><a href="cuenta.html">Mi Cuenta</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 LOEWE — Todos los derechos reservados</p>
+      <nav class="footer-legal"><a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Cookies</a></nav>
+      <div class="footer-country"><span class="flag">🇪🇸</span><span>España · EUR €</span></div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

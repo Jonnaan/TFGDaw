@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Firma — LOEWE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+  <style>
+    .about-hero {
+      height: 75vh; min-height: 500px;
+      position: relative; overflow: hidden;
+      background: var(--chocolate);
+      display: flex; align-items: flex-end;
+      padding: clamp(40px,8vw,100px) clamp(20px,6vw,100px);
+    }
+    .about-hero img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      filter: sepia(.2) saturate(.8);
+      opacity: .55;
+    }
+    .about-hero-content {
+      position: relative; z-index: 1;
+      color: var(--blanco);
+      padding-bottom: 20px;
+    }
+    .about-hero-content h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(52px,9vw,120px);
+      line-height: .9; font-weight: 400;
+      animation: fadeUp .9s var(--ease-expo) .3s both;
+    }
+    .about-hero-content h1 em { color: var(--crema); }
+
+    .about-intro {
+      background: var(--crema-lt);
+      padding: var(--section-pad) clamp(20px,6vw,100px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px,6vw,100px);
+      align-items: center;
+    }
+    @media(max-width:768px){ .about-intro { grid-template-columns:1fr; } }
+
+    .timeline-section {
+      background: var(--blanco);
+      padding: var(--section-pad) clamp(20px,6vw,100px);
+    }
+    .about-timeline { margin-top: 64px; }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(260px,100%),1fr));
+      gap: clamp(24px,3vw,48px);
+      margin-top: 56px;
+    }
+    .value-card {
+      padding: clamp(28px,3vw,44px);
+      background: var(--crema);
+      border-top: 2px solid var(--terracota);
+    }
+    .value-num {
+      font-family: var(--font-serif);
+      font-size: 48px; font-style: italic;
+      color: var(--crema-dk);
+      line-height: 1; margin-bottom: 16px;
+    }
+    .value-title {
+      font-family: var(--font-serif);
+      font-size: clamp(18px,2vw,24px);
+      margin-bottom: 12px; color: var(--chocolate);
+    }
+    .value-desc { font-size:14px; line-height:1.8; color:var(--chocolate-lt); }
+
+    .foundation-block {
+      background: var(--azul);
+      padding: var(--section-pad) clamp(20px,6vw,100px);
+    }
+    .foundation-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px,6vw,80px);
+      align-items: center;
+    }
+    @media(max-width:768px){ .foundation-inner { grid-template-columns:1fr; } }
+    .foundation-img { aspect-ratio:4/3; object-fit:cover; }
+  </style>
+</head>
+<body>
+
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <nav class="site-nav scrolled">
+    <a href="../index.html" class="nav-logo">L<span>O</span>EWE</a>
+    <ul class="nav-links">
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="historia.html" style="color:var(--terracota)">La Firma</a></li>
+      <li><a href="noticias.html">Noticias</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon-btn"><i class="ph ph-magnifying-glass"></i></button>
+      <a href="cuenta.html" class="nav-icon-btn"><i class="ph ph-user"></i></a>
+      <button class="nav-icon-btn"><i class="ph ph-heart"></i></button>
+      <button class="nav-icon-btn"><i class="ph ph-shopping-bag"></i></button>
+      <button class="nav-burger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="../index.html">Inicio</a><div class="mobile-menu-line"></div>
+    <a href="catalogo.html">Catálogo</a><div class="mobile-menu-line"></div>
+    <a href="historia.html">La Firma</a><div class="mobile-menu-line"></div>
+    <a href="noticias.html">Noticias</a><div class="mobile-menu-line"></div>
+    <a href="contacto.html">Contacto</a>
+  </div>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="about-hero">
+      <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1800&q=80&auto=format" alt="Taller LOEWE 1846" loading="eager" />
+      <div class="about-hero-content">
+        <p style="font-size:10px; letter-spacing:.35em; text-transform:uppercase; color:var(--crema); margin-bottom:16px; opacity:.7;">Fundada en Madrid, 1846</p>
+        <h1>La <em>Firma</em></h1>
+      </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="about-intro">
+      <div class="reveal">
+        <span class="section-eyebrow">Nuestra Esencia</span>
+        <h2 class="section-title">Arte, <em>oficio</em><br>y naturaleza</h2>
+        <div class="divider"></div>
+        <p class="section-body">
+          LOEWE es una de las casas de moda más antiguas del mundo. Nacida en Madrid en 1846 como colectivo de artesanos del cuero, la firma ha evolucionado hasta convertirse en un símbolo global de excelencia artesanal, sin perder jamás su anclaje en la materia y el proceso manual.
+        </p>
+      </div>
+      <div class="reveal" data-delay="150">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80&auto=format"
+             alt="Detalle artesanal LOEWE"
+             style="aspect-ratio:3/4; object-fit:cover; filter:sepia(.1);" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="timeline-section">
+      <header class="reveal">
+        <span class="section-eyebrow">Cronología</span>
+        <h2 class="section-title">Dos siglos de <em>historia</em></h2>
+        <div class="divider"></div>
+      </header>
+
+      <div class="about-timeline">
+        <div class="timeline-line"></div>
+
+        <div class="timeline-entry reveal">
+          <span class="timeline-year">1846</span>
+          <h3 class="timeline-title">Los orígenes en Madrid</h3>
+          <p class="timeline-text">Un grupo de artesanos alemanes y españoles del cuero fundan un taller en la calle del Lobo, en el corazón de Madrid. La calidad de la piel trabajada a mano pronto atrae la atención de la aristocracia española.</p>
+        </div>
+
+        <div class="timeline-entry reveal" data-delay="60">
+          <span class="timeline-year">1905</span>
+          <h3 class="timeline-title">Proveedor de la Casa Real</h3>
+          <p class="timeline-text">LOEWE recibe el nombramiento de proveedor oficial de la Casa Real española. La marca comienza a abrir boutiques en las capitales europeas más importantes, consolidando su presencia internacional.</p>
+        </div>
+
+        <div class="timeline-entry reveal" data-delay="120">
+          <span class="timeline-year">1965</span>
+          <h3 class="timeline-title">El Anagrama icónico</h3>
+          <p class="timeline-text">El diseñador alemán Vicente Vela crea el anagrama de cuatro letras L entrelazadas que se convertirá en uno de los logos más reconocibles de la moda mundial. Un símbolo de geometría perfecta al servicio del lujo discreto.</p>
+        </div>
+
+        <div class="timeline-entry reveal" data-delay="180">
+          <span class="timeline-year">1996</span>
+          <h3 class="timeline-title">LVMH y la era contemporánea</h3>
+          <p class="timeline-text">LOEWE se integra en el grupo LVMH, el mayor consorcio de lujo del mundo, garantizando los recursos para expandir la visión artesanal de la firma mientras preserva su independencia creativa y su ADN español.</p>
+        </div>
+
+        <div class="timeline-entry reveal" data-delay="240">
+          <span class="timeline-year">2013</span>
+          <h3 class="timeline-title">Jonathan Anderson, una nueva era</h3>
+          <p class="timeline-text">El diseñador norirlandés Jonathan Anderson asume la dirección creativa de LOEWE, iniciando una redefinición radical de la estética de la firma: el diálogo entre artesanía, arte contemporáneo y naturaleza.</p>
+        </div>
+
+        <div class="timeline-entry reveal" data-delay="300">
+          <span class="timeline-year">Hoy</span>
+          <h3 class="timeline-title">LOEWE en el siglo XXI</h3>
+          <p class="timeline-text">Con más de 130 boutiques en todo el mundo y una presencia digital sofisticada, LOEWE lidera la conversación sobre la autenticidad del lujo: un lujo que huele a cuero real, que tiene el peso de las manos que lo hicieron.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Valores -->
+    <section class="process section-pad">
+      <header class="section-center reveal">
+        <span class="section-eyebrow">Nuestros Valores</span>
+        <h2 class="section-title">Lo que nos <em>define</em></h2>
+        <div class="divider center"></div>
+      </header>
+      <div class="values-grid" data-stagger>
+        <div class="value-card">
+          <div class="value-num">01</div>
+          <h3 class="value-title">Artesanía auténtica</h3>
+          <p class="value-desc">Cada pieza LOEWE es fabricada por manos expertas que dominan técnicas transmitidas durante generaciones. La perfección no se programa: se aprende.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">02</div>
+          <h3 class="value-title">Materia prima</h3>
+          <p class="value-desc">Sólo las pieles más nobles, los tejidos más extraordinarios y los materiales más singulares tienen cabida en el universo LOEWE. La calidad comienza antes del diseño.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">03</div>
+          <h3 class="value-title">Diálogo con el arte</h3>
+          <p class="value-desc">La Fundación LOEWE lleva décadas promoviendo la cerámica, el textil contemporáneo y las artes visuales. Para nosotros, moda y arte son el mismo gesto creativo.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">04</div>
+          <h3 class="value-title">Responsabilidad</h3>
+          <p class="value-desc">Trazabilidad completa de materiales, reducción activa del impacto ambiental y compromiso con las comunidades artesanas. El lujo responsable no es una contradicción.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fundación -->
+    <section class="foundation-block">
+      <div class="foundation-inner">
+        <div class="reveal">
+          <span class="section-eyebrow">Fundación LOEWE</span>
+          <h2 class="section-title">Arte como <em>responsabilidad</em></h2>
+          <div class="divider"></div>
+          <p class="section-body">
+            Creada en 1988, la Fundación LOEWE promueve la creación artística con un foco especial en la artesanía, la poesía y las artes visuales. Sus premios y exposiciones tienen proyección internacional, siendo referencia para artistas de todo el mundo.
+          </p>
+          <a href="noticias.html" class="btn-primary" style="display:inline-flex; margin-top:28px;">
+            <span>Conoce la Fundación</span>
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h12M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+        <div class="reveal" data-delay="150">
+          <img class="foundation-img"
+               src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=700&q=80&auto=format"
+               alt="Fundación LOEWE — exposición de arte" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="newsletter section-pad" style="padding-top:60px; padding-bottom:60px;">
+    <div class="reveal">
+      <span class="section-eyebrow">Newsletter</span>
+      <h2 class="section-title" style="margin-bottom:20px;">Novedades <em>exclusivas</em></h2>
+    </div>
+    <form class="nl-form reveal" data-delay="80" novalidate>
+      <input type="email" class="nl-input" placeholder="Tu correo electrónico" required />
+      <button type="submit" class="nl-btn">Suscribirme</button>
+    </form>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <a href="../index.html" class="footer-logo">L<span>O</span>EWE</a>
+        <p class="footer-tagline">"La artesanía es el puente<br>entre el tiempo y la belleza."</p>
+        <nav class="footer-social">
+          <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          <a href="#" aria-label="X"><i class="ph ph-x-logo"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="ph ph-pinterest-logo"></i></a>
+          <a href="#" aria-label="YouTube"><i class="ph ph-youtube-logo"></i></a>
+        </nav>
+      </div>
+      <div><p class="footer-col-title">Colecciones</p>
+        <ul class="footer-links"><li><a href="catalogo.html">Mujer</a></li><li><a href="catalogo.html">Hombre</a></li><li><a href="catalogo.html">Bolsos</a></li></ul>
+      </div>
+      <div><p class="footer-col-title">La Firma</p>
+        <ul class="footer-links"><li><a href="historia.html">Historia</a></li><li><a href="noticias.html">Noticias</a></li><li><a href="contacto.html">Contacto</a></li></ul>
+      </div>
+      <div><p class="footer-col-title">Asistencia</p>
+        <ul class="footer-links"><li><a href="cuenta.html">Mi Cuenta</a></li><li><a href="#">Tiendas</a></li><li><a href="#">Devoluciones</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 LOEWE — Todos los derechos reservados</p>
+      <nav class="footer-legal"><a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Cookies</a></nav>
+      <div class="footer-country"><span class="flag">🇪🇸</span><span>España · EUR €</span></div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

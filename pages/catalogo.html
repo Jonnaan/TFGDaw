@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo — LOEWE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+  <style>
+    .catalogue-page { background: var(--blanco); }
+    .page-hero { padding-top: calc(var(--nav-h) + 60px); padding-bottom: 60px; background: var(--crema-lt); padding-left: clamp(20px,6vw,100px); padding-right: clamp(20px,6vw,100px); }
+    .breadcrumb { font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--terracota); margin-bottom:20px; }
+    .breadcrumb a { color:var(--chocolate-lt); } .breadcrumb a:hover { color:var(--terracota); }
+    .catalogue-wrap { padding: 0 clamp(20px,6vw,100px) clamp(60px,8vw,120px); }
+  </style>
+</head>
+<body class="catalogue-page">
+
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <nav class="site-nav scrolled" role="navigation">
+    <a href="../index.html" class="nav-logo">L<span>O</span>EWE</a>
+    <ul class="nav-links">
+      <li><a href="catalogo.html" style="color:var(--terracota)">Catálogo</a></li>
+      <li><a href="historia.html">La Firma</a></li>
+      <li><a href="noticias.html">Noticias</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" aria-label="Buscar"><i class="ph ph-magnifying-glass"></i></button>
+      <a href="cuenta.html" class="nav-icon-btn" aria-label="Mi Cuenta"><i class="ph ph-user"></i></a>
+      <button class="nav-icon-btn" aria-label="Favoritos"><i class="ph ph-heart"></i></button>
+      <button class="nav-icon-btn" aria-label="Bolsa"><i class="ph ph-shopping-bag"></i></button>
+      <button class="nav-burger" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu">
+    <a href="../index.html">Inicio</a><div class="mobile-menu-line"></div>
+    <a href="catalogo.html">Catálogo</a><div class="mobile-menu-line"></div>
+    <a href="historia.html">La Firma</a><div class="mobile-menu-line"></div>
+    <a href="noticias.html">Noticias</a><div class="mobile-menu-line"></div>
+    <a href="contacto.html">Contacto</a>
+  </div>
+
+  <main>
+    <div class="page-hero">
+      <p class="breadcrumb"><a href="../index.html">Inicio</a> &nbsp;/&nbsp; Catálogo</p>
+      <span class="section-eyebrow">OI 2025</span>
+      <h1 class="section-title">Catálogo <em>Completo</em></h1>
+      <div class="divider"></div>
+      <p class="section-body">Explore la totalidad de la oferta artesanal de LOEWE: bolsos icónicos, prêt-à-porter, calzado, accesorios y perfumería de excepción.</p>
+    </div>
+
+    <div class="catalogue-wrap">
+      <div class="catalogue-layout">
+
+        <!-- Sidebar -->
+        <aside class="catalogue-sidebar">
+          <div class="sidebar-section">
+            <p class="sidebar-title">Categoría</p>
+            <div class="sidebar-option active" data-filter="all">Todo <span class="sidebar-count">84</span></div>
+            <div class="sidebar-option" data-filter="bolsos">Bolsos <span class="sidebar-count">28</span></div>
+            <div class="sidebar-option" data-filter="ready">Ready-to-Wear <span class="sidebar-count">22</span></div>
+            <div class="sidebar-option" data-filter="zapatos">Calzado <span class="sidebar-count">14</span></div>
+            <div class="sidebar-option" data-filter="accesorios">Accesorios <span class="sidebar-count">12</span></div>
+            <div class="sidebar-option" data-filter="perfumes">Perfumería <span class="sidebar-count">8</span></div>
+          </div>
+          <div class="sidebar-section">
+            <p class="sidebar-title">Precio</p>
+            <div class="sidebar-option active">Todos los precios</div>
+            <div class="sidebar-option">Hasta 500 €</div>
+            <div class="sidebar-option">500 € – 1.500 €</div>
+            <div class="sidebar-option">1.500 € – 3.000 €</div>
+            <div class="sidebar-option">Más de 3.000 €</div>
+          </div>
+          <div class="sidebar-section">
+            <p class="sidebar-title">Color</p>
+            <div class="sidebar-option active">Todos</div>
+            <div class="sidebar-option">Terracota</div>
+            <div class="sidebar-option">Camel</div>
+            <div class="sidebar-option">Negro</div>
+            <div class="sidebar-option">Natural</div>
+            <div class="sidebar-option">Arena</div>
+          </div>
+        </aside>
+
+        <!-- Main grid -->
+        <div class="catalogue-main">
+          <div class="catalogue-bar">
+            <span class="catalogue-count">84 artículos</span>
+            <div class="catalogue-sort">
+              <label for="sort-sel" style="font-size:11px; letter-spacing:.1em; text-transform:uppercase;">Ordenar:</label>
+              <select id="sort-sel" class="sort-select">
+                <option>Destacados</option>
+                <option>Precio: menor a mayor</option>
+                <option>Precio: mayor a menor</option>
+                <option>Más recientes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="products-grid" data-stagger>
+
+            <article class="product-card" data-cat="bolsos">
+              <div class="product-img-wrap">
+                <span class="product-tag">Nuevo</span>
+                <img class="product-img" src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&q=80&auto=format" alt="Bolso Puzzle Small" loading="lazy" />
+                <button class="product-wishlist" aria-label="Favoritos"><i class="ph ph-heart"></i></button>
+                <button class="product-quick-add">Añadir a la Bolsa</button>
+              </div>
+              <div class="product-info">
+                <p class="product-category">Bolsos</p>
+                <h3 class="product-name">Puzzle Small Bag</h3>
+                <p class="product-price">2.350 €</p>
+              </div>
+            </article>
+
+            <article class="product-card" data-cat="bolsos">
+              <div class="product-img-wrap">
+                <img class="product-img" src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500&q=80&auto=format" alt="Gate Bag" loading="lazy" />
+                <button class="product-wishlist" aria-label="Favoritos"><i class="ph ph-heart"></i></button>
+                <button class="product-quick-add">Añadir a la Bolsa</button>
+              </div>
+              <div class="product-info">
+                <p class="product-category">Bolsos</p>
+                <h3 class="product-name">Gate Small Bag</h3>
+                <p class="product-price">1.850 €</p>
+              </div>
+            </article>
+
+            <article class="product-card" data-cat="zapatos">
+              <div class="product-img-wrap">
+                <img class="product-img" src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&q=80&auto=format" alt="Calzado artesanal" loading="lazy" />
+                <button class="product-wishlist" aria-label="Favoritos"><i class="ph ph-heart"></i></button>
+                <button class="product-quick-add">Añadir a la Bolsa</button>
+              </div>
+              <div class="product-info">
+                <p class="product-category">Calzado</p>
+                <h3 class="product-name">Derby Flow Leather</h3>
+                <p class="product-price">980 €</p>
+              </div>
+            </article>
+
+            <article class="product-card" data-cat="ready">
+              <div class="product-img-wrap">
+                <img class="product-img" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500&q=80&auto=format" alt="Ready-to-wear" loading="lazy" />
+                <button class="product-wishlist" aria-label="Favoritos"><i class="ph ph-heart"></i></button>
+                <button class="product-quick-add">Añadir a la Bolsa</button>
+              </div>
+              <div class="product-info">
+                <p class="product-category">Ready-to-Wear</p>
+                <h3 class="product-name">Chaqueta Anagram Jacquard</h3>
+                <p class="product-price">3.200 €</p>
+              </div>
+            </article>
+
+            <article class="product-card" data-cat="accesorios">
+              <div class="product-img-wrap">
+                <img class="product-img" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500&q=80&auto=format" alt="Gafas" loading="lazy" />
+                <button class="product-wishlist" aria-label="Favoritos"><i class="ph ph-heart"></i></button>
+                <button class="product-quick-add">Añadir a la Bolsa</button>
+              </div>
+              <div class="product-info">
+                <p class="product-category">Accesorios</p>
+                <h3 class="product-name">Gafas Anagram Acetato</h3>
+                <p class="product-price">350 €</p>
+              </div>
+            </article>
+
+            <article class="product-card" data-cat="bolsos">
+              <div class="product-img-wrap">
+                <span class="product-tag">Agotado pronto</span>
+                <img class="product-img" src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=500&q=80&auto=format" alt="Hammock Bag" loading="lazy" />
+                <button class="product-wishlist" aria-label="Favoritos"><i class="ph ph-heart"></i></button>
+                <button class="product-quick-add">Añadir a la Bolsa</button>
+              </div>
+              <div class="product-info">
+                <p class="product-category">Bolsos</p>
+                <h3 class="product-name">Hammock Small Leather</h3>
+                <p class="product-price">2.100 €</p>
+              </div>
+            </article>
+
+            <article class="product-card" data-cat="perfumes">
+              <div class="product-img-wrap">
+                <img class="product-img" src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=500&q=80&auto=format" alt="Perfume LOEWE" loading="lazy" />
+                <button class="product-wishlist" aria-label="Favoritos"><i class="ph ph-heart"></i></button>
+                <button class="product-quick-add">Añadir a la Bolsa</button>
+              </div>
+              <div class="product-info">
+                <p class="product-category">Perfumería</p>
+                <h3 class="product-name">Esencia Eau de Parfum</h3>
+                <p class="product-price">145 €</p>
+              </div>
+            </article>
+
+            <article class="product-card" data-cat="ready">
+              <div class="product-img-wrap">
+                <img class="product-img" src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=500&q=80&auto=format" alt="Vestido editorial" loading="lazy" />
+                <button class="product-wishlist" aria-label="Favoritos"><i class="ph ph-heart"></i></button>
+                <button class="product-quick-add">Añadir a la Bolsa</button>
+              </div>
+              <div class="product-info">
+                <p class="product-category">Ready-to-Wear</p>
+                <h3 class="product-name">Vestido Draped Leather</h3>
+                <p class="product-price">4.800 €</p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Newsletter compacto -->
+  <section class="newsletter section-pad" style="padding-top:60px; padding-bottom:60px;">
+    <div class="reveal">
+      <span class="section-eyebrow">Newsletter</span>
+      <h2 class="section-title" style="margin-bottom:20px;">Novedades <em>exclusivas</em></h2>
+    </div>
+    <form class="nl-form reveal" data-delay="80" novalidate>
+      <input type="email" class="nl-input" placeholder="Tu correo electrónico" aria-label="Email" required />
+      <button type="submit" class="nl-btn">Suscribirme</button>
+    </form>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <a href="../index.html" class="footer-logo">L<span>O</span>EWE</a>
+        <p class="footer-tagline">"La artesanía es el puente<br>entre el tiempo y la belleza."</p>
+        <nav class="footer-social">
+          <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          <a href="#" aria-label="X"><i class="ph ph-x-logo"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="ph ph-pinterest-logo"></i></a>
+          <a href="#" aria-label="YouTube"><i class="ph ph-youtube-logo"></i></a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-col-title">Colecciones</p>
+        <ul class="footer-links">
+          <li><a href="catalogo.html">Mujer</a></li>
+          <li><a href="catalogo.html">Hombre</a></li>
+          <li><a href="catalogo.html">Bolsos</a></li>
+          <li><a href="catalogo.html">Calzado</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">La Firma</p>
+        <ul class="footer-links">
+          <li><a href="historia.html">Historia</a></li>
+          <li><a href="noticias.html">Noticias</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Asistencia</p>
+        <ul class="footer-links">
+          <li><a href="cuenta.html">Mi Cuenta</a></li>
+          <li><a href="#">Tiendas</a></li>
+          <li><a href="#">Devoluciones</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 LOEWE — Todos los derechos reservados</p>
+      <nav class="footer-legal">
+        <a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Cookies</a>
+      </nav>
+      <div class="footer-country"><span class="flag">🇪🇸</span><span>España · EUR €</span></div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

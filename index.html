@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOEWE — Maison de Luxe depuis 1846</title>
+  <meta name="description" content="LOEWE — Casa de moda española fundada en 1846. Descubre las colecciones de bolsos, moda y accesorios de lujo artesanal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Phosphor Icons CDN -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       LOADER
+  ════════════════════════════════════════════ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-logo">L<span>O</span>EWE</div>
+    <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       CUSTOM CURSOR
+  ════════════════════════════════════════════ -->
+  <div id="cursor-dot"  aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════════ -->
+  <nav class="site-nav" role="navigation" aria-label="Navegación principal">
+    <a href="index.html" class="nav-logo" aria-label="LOEWE — Inicio">L<span>O</span>EWE</a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="pages/catalogo.html">Catálogo</a></li>
+      <li><a href="pages/historia.html">La Firma</a></li>
+      <li><a href="pages/noticias.html">Noticias</a></li>
+      <li><a href="pages/contacto.html">Contacto</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="nav-icon-btn" aria-label="Buscar">
+        <i class="ph ph-magnifying-glass"></i>
+      </button>
+      <a href="pages/cuenta.html" class="nav-icon-btn" aria-label="Mi Cuenta">
+        <i class="ph ph-user"></i>
+      </a>
+      <button class="nav-icon-btn" aria-label="Lista de deseos">
+        <i class="ph ph-heart"></i>
+      </button>
+      <button class="nav-icon-btn" aria-label="Bolsa de compra">
+        <i class="ph ph-shopping-bag"></i>
+      </button>
+      <button class="nav-burger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" role="dialog" aria-label="Menú de navegación">
+    <a href="index.html">Inicio</a>
+    <div class="mobile-menu-line"></div>
+    <a href="pages/catalogo.html">Catálogo</a>
+    <div class="mobile-menu-line"></div>
+    <a href="pages/historia.html">La Firma</a>
+    <div class="mobile-menu-line"></div>
+    <a href="pages/noticias.html">Noticias</a>
+    <div class="mobile-menu-line"></div>
+    <a href="pages/contacto.html">Contacto</a>
+  </div>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════
+         HERO
+    ════════════════════════════════════════════ -->
+    <section class="hero" aria-label="Portada editorial">
+      <div class="hero-slides">
+
+        <!-- Slide 1 -->
+        <div class="hero-slide active">
+          <img class="hero-bg"
+               src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1800&q=80&auto=format"
+               alt="Colección Otoño-Invierno LOEWE — piel y naturaleza"
+               loading="eager" />
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-slide">
+          <img class="hero-bg"
+               src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1800&q=80&auto=format"
+               alt="Bolsos artesanales LOEWE — maison de luxe"
+               loading="lazy" />
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="hero-slide">
+          <img class="hero-bg"
+               src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1800&q=80&auto=format"
+               alt="Moda editorial LOEWE — colección de pasarela"
+               loading="lazy" />
+        </div>
+
+      </div><!-- /hero-slides -->
+
+      <!-- Content -->
+      <div class="hero-content">
+        <p class="hero-eyebrow">Otoño — Invierno 2025</p>
+        <h1 class="hero-title">El arte de<br><em>lo esencial</em></h1>
+        <p class="hero-subtitle">
+          Donde la piel encuentra al paisaje. Una colección nacida del diálogo entre la artesanía centenaria y la naturaleza irreductible.
+        </p>
+        <div class="hero-cta-group">
+          <a href="pages/catalogo.html" class="btn-primary">
+            <span>Descubrir Colección</span>
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M1 5h12M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+          <a href="pages/historia.html" class="btn-ghost">La Historia</a>
+        </div>
+      </div>
+
+      <!-- Slide dots -->
+      <div class="hero-indicators" aria-hidden="true">
+        <button class="hero-dot active" aria-label="Diapositiva 1"></button>
+        <button class="hero-dot" aria-label="Diapositiva 2"></button>
+        <button class="hero-dot" aria-label="Diapositiva 3"></button>
+      </div>
+
+      <!-- Scroll hint -->
+      <div class="hero-scroll" aria-hidden="true">
+        <span>Explorar</span>
+        <div class="hero-scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         MARQUEE STRIP
+    ════════════════════════════════════════════ -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <!-- Duplicated for seamless loop -->
+        <span class="marquee-item">Artesanía desde 1846</span>
+        <span class="marquee-item">Piel de excepción</span>
+        <span class="marquee-item">Madrid · París · Tokio</span>
+        <span class="marquee-item">Nuevas Colecciones</span>
+        <span class="marquee-item">Craftsmanship</span>
+        <span class="marquee-item">Jonathan Anderson</span>
+        <span class="marquee-item">Artesanía desde 1846</span>
+        <span class="marquee-item">Piel de excepción</span>
+        <span class="marquee-item">Madrid · París · Tokio</span>
+        <span class="marquee-item">Nuevas Colecciones</span>
+        <span class="marquee-item">Craftsmanship</span>
+        <span class="marquee-item">Jonathan Anderson</span>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         COLLECTIONS GRID
+    ════════════════════════════════════════════ -->
+    <section class="collections section-pad" id="colecciones">
+      <header class="reveal">
+        <span class="section-eyebrow">Colecciones Destacadas</span>
+        <h2 class="section-title">Explorar el<br><em>universo LOEWE</em></h2>
+        <div class="divider"></div>
+      </header>
+
+      <div class="collections-grid" data-stagger>
+
+        <article class="col-card reveal">
+          <img class="col-card-img"
+               src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900&q=80&auto=format"
+               alt="Bolsos — Colección Principal" loading="lazy" />
+          <div class="col-card-overlay"></div>
+          <div class="col-card-info">
+            <p class="col-card-season">OI 2025 — Principal</p>
+            <h3 class="col-card-name">Bolsos &amp; Pequeña Marroquinería</h3>
+            <a href="pages/catalogo.html" class="col-card-link">
+              Ver colección
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 4h10M7 1l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="col-card reveal" data-delay="80">
+          <img class="col-card-img"
+               src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=700&q=80&auto=format"
+               alt="Mujer — Prêt-à-porter" loading="lazy" />
+          <div class="col-card-overlay"></div>
+          <div class="col-card-info">
+            <p class="col-card-season">OI 2025 — Mujer</p>
+            <h3 class="col-card-name">Prêt-à-Porter</h3>
+            <a href="pages/catalogo.html" class="col-card-link">Ver colección
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 4h10M7 1l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="col-card reveal" data-delay="160">
+          <img class="col-card-img"
+               src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700&q=80&auto=format"
+               alt="Hombre — Colección masculina" loading="lazy" />
+          <div class="col-card-overlay"></div>
+          <div class="col-card-info">
+            <p class="col-card-season">OI 2025 — Hombre</p>
+            <h3 class="col-card-name">Colección Masculina</h3>
+            <a href="pages/catalogo.html" class="col-card-link">Ver colección
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 4h10M7 1l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="col-card reveal" data-delay="80">
+          <img class="col-card-img"
+               src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80&auto=format"
+               alt="Accesorios LOEWE" loading="lazy" />
+          <div class="col-card-overlay"></div>
+          <div class="col-card-info">
+            <p class="col-card-season">Permanente</p>
+            <h3 class="col-card-name">Accesorios</h3>
+            <a href="pages/catalogo.html" class="col-card-link">Ver colección
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 4h10M7 1l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="col-card reveal" data-delay="160">
+          <img class="col-card-img"
+               src="https://images.unsplash.com/photo-1525904097878-94fb15835963?w=600&q=80&auto=format"
+               alt="Perfumería LOEWE" loading="lazy" />
+          <div class="col-card-overlay"></div>
+          <div class="col-card-info">
+            <p class="col-card-season">Exclusive</p>
+            <h3 class="col-card-name">Perfumería</h3>
+            <a href="pages/catalogo.html" class="col-card-link">Ver colección
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 4h10M7 1l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="col-card reveal" data-delay="240">
+          <img class="col-card-img"
+               src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80&auto=format"
+               alt="Hogar — Home Collection" loading="lazy" />
+          <div class="col-card-overlay"></div>
+          <div class="col-card-info">
+            <p class="col-card-season">Home Collection</p>
+            <h3 class="col-card-name">El Espacio Íntimo</h3>
+            <a href="pages/catalogo.html" class="col-card-link">Ver colección
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 4h10M7 1l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PRODUCTOS DESTACADOS
+    ════════════════════════════════════════════ -->
+    <section class="products section-pad" id="novedades">
+      <div class="products-header">
+        <div class="reveal">
+          <span class="section-eyebrow">Novedades</span>
+          <h2 class="section-title"><em>Recién llegados</em></h2>
+        </div>
+        <div class="products-filter reveal" data-delay="80">
+          <button class="filter-btn active" data-cat="all">Todo</button>
+          <button class="filter-btn" data-cat="bolsos">Bolsos</button>
+          <button class="filter-btn" data-cat="zapatos">Calzado</button>
+          <button class="filter-btn" data-cat="ready">Ready-to-Wear</button>
+          <button class="filter-btn" data-cat="accesorios">Accesorios</button>
+        </div>
+      </div>
+
+      <div class="products-grid">
+
+        <article class="product-card reveal" data-cat="bolsos">
+          <div class="product-img-wrap">
+            <span class="product-tag">Nuevo</span>
+            <img class="product-img"
+                 src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&q=80&auto=format"
+                 alt="Bolso Puzzle Small Terracota" loading="lazy" />
+            <button class="product-wishlist" aria-label="Añadir a favoritos">
+              <i class="ph ph-heart"></i>
+            </button>
+            <button class="product-quick-add" aria-label="Añadir a la bolsa">Añadir a la Bolsa</button>
+          </div>
+          <div class="product-info">
+            <p class="product-category">Bolsos</p>
+            <h3 class="product-name">Puzzle Small Bag</h3>
+            <p class="product-price">2.350 €</p>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-cat="bolsos" data-delay="60">
+          <div class="product-img-wrap">
+            <img class="product-img"
+                 src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600&q=80&auto=format"
+                 alt="Bolso Gate Pequeño" loading="lazy" />
+            <button class="product-wishlist" aria-label="Añadir a favoritos">
+              <i class="ph ph-heart"></i>
+            </button>
+            <button class="product-quick-add">Añadir a la Bolsa</button>
+          </div>
+          <div class="product-info">
+            <p class="product-category">Bolsos</p>
+            <h3 class="product-name">Gate Small Bag</h3>
+            <p class="product-price">1.850 €</p>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-cat="zapatos" data-delay="120">
+          <div class="product-img-wrap">
+            <span class="product-tag">Exclusivo</span>
+            <img class="product-img"
+                 src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&q=80&auto=format"
+                 alt="Zapatos artesanales" loading="lazy" />
+            <button class="product-wishlist" aria-label="Añadir a favoritos">
+              <i class="ph ph-heart"></i>
+            </button>
+            <button class="product-quick-add">Añadir a la Bolsa</button>
+          </div>
+          <div class="product-info">
+            <p class="product-category">Calzado</p>
+            <h3 class="product-name">Derby Flow Leather</h3>
+            <p class="product-price">980 €</p>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-cat="ready" data-delay="180">
+          <div class="product-img-wrap">
+            <img class="product-img"
+                 src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&q=80&auto=format"
+                 alt="Chaqueta Anagram" loading="lazy" />
+            <button class="product-wishlist" aria-label="Añadir a favoritos">
+              <i class="ph ph-heart"></i>
+            </button>
+            <button class="product-quick-add">Añadir a la Bolsa</button>
+          </div>
+          <div class="product-info">
+            <p class="product-category">Ready-to-Wear</p>
+            <h3 class="product-name">Chaqueta Anagram Jacquard</h3>
+            <p class="product-price">3.200 €</p>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-cat="accesorios" data-delay="240">
+          <div class="product-img-wrap">
+            <img class="product-img"
+                 src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80&auto=format"
+                 alt="Gafas de sol LOEWE" loading="lazy" />
+            <button class="product-wishlist" aria-label="Añadir a favoritos">
+              <i class="ph ph-heart"></i>
+            </button>
+            <button class="product-quick-add">Añadir a la Bolsa</button>
+          </div>
+          <div class="product-info">
+            <p class="product-category">Accesorios</p>
+            <h3 class="product-name">Gafas Anagram Acetato</h3>
+            <p class="product-price">350 €</p>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-cat="bolsos" data-delay="300">
+          <div class="product-img-wrap">
+            <span class="product-tag">Agotado pronto</span>
+            <img class="product-img"
+                 src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=600&q=80&auto=format"
+                 alt="Bolso Hammock" loading="lazy" />
+            <button class="product-wishlist" aria-label="Añadir a favoritos">
+              <i class="ph ph-heart"></i>
+            </button>
+            <button class="product-quick-add">Añadir a la Bolsa</button>
+          </div>
+          <div class="product-info">
+            <p class="product-category">Bolsos</p>
+            <h3 class="product-name">Hammock Small Leather</h3>
+            <p class="product-price">2.100 €</p>
+          </div>
+        </article>
+
+      </div>
+
+      <div style="text-align:center; margin-top: clamp(40px,5vw,72px);">
+        <a href="pages/catalogo.html" class="btn-primary" style="display:inline-flex;">
+          <span>Ver todo el catálogo</span>
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h12M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         BRAND STORY / STORYTELLING
+    ════════════════════════════════════════════ -->
+    <section class="brand-story section-pad" id="historia-bloque">
+      <div class="story-grid">
+
+        <div class="story-text reveal">
+          <span class="section-eyebrow">La Firma</span>
+          <h2 class="section-title">Desde Madrid,<br><em>al mundo</em></h2>
+          <div class="divider"></div>
+          <p class="story-body">
+            En 1846, un grupo de artesanos del cuero abrió taller en el corazón de Madrid. Casi dos siglos después, LOEWE es sinónimo de una madurez artesanal que no admite atajos: cada pieza es un diálogo entre manos expertas, pieles seleccionadas y una visión estética que transforma lo cotidiano en extraordinario.
+          </p>
+          <p class="story-body">
+            Bajo la dirección creativa de Jonathan Anderson, la Maison redefine constantemente los límites entre moda, arte y artesanía, construyendo puentes entre la herencia española y la sensibilidad global.
+          </p>
+          <a href="pages/historia.html" class="btn-primary" style="display:inline-flex; margin-top:8px;">
+            <span>Nuestra Historia</span>
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h12M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+
+          <div class="story-stat-row">
+            <div class="story-stat"><span>1846</span><small>Año de fundación</small></div>
+            <div class="story-stat"><span>176</span><small>Años de historia</small></div>
+            <div class="story-stat"><span>130+</span><small>Boutiques globales</small></div>
+          </div>
+        </div>
+
+        <div class="story-visual reveal" data-delay="200">
+          <img class="story-img-main"
+               src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700&q=80&auto=format"
+               alt="Taller artesanal LOEWE" loading="lazy" />
+          <img class="story-img-accent"
+               src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80&auto=format"
+               alt="Detalle de piel artesanal" loading="lazy" />
+          <div class="story-year-badge">1846</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         EDITORIAL / LOOKBOOK
+    ════════════════════════════════════════════ -->
+    <section class="editorial" id="lookbook">
+      <div class="editorial-inner">
+
+        <div class="editorial-media">
+          <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=900&q=80&auto=format"
+               alt="Vídeo de pasarela — Colección OI 2025" loading="lazy" />
+          <div class="editorial-play">
+            <button class="play-btn" aria-label="Reproducir vídeo de pasarela">
+              <i class="ph ph-play"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="editorial-text reveal">
+          <span class="section-eyebrow">Lookbook · OI 2025</span>
+          <h2 class="section-title">La tierra<br><em>como tejido</em></h2>
+          <blockquote class="editorial-quote">
+            "Quería hacer ropa que sintiera el peso del tiempo, el olor del barro y la suavidad del cuero recién trabajado."
+          </blockquote>
+          <p style="font-size:11px; letter-spacing:.15em; color:var(--chocolate-lt); margin-bottom:32px; text-transform:uppercase;">— Jonathan Anderson, Director Creativo</p>
+          <a href="pages/catalogo.html" class="btn-primary" style="display:inline-flex;">
+            <span>Ver Lookbook Completo</span>
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h12M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PROCESO ARTESANAL
+    ════════════════════════════════════════════ -->
+    <section class="process section-pad" id="artesania">
+      <header class="section-center reveal">
+        <span class="section-eyebrow">Artesanía</span>
+        <h2 class="section-title">El proceso <em>detrás</em><br>de cada pieza</h2>
+        <div class="divider center"></div>
+      </header>
+
+      <div class="process-steps" data-stagger>
+
+        <div class="process-step" data-n="01">
+          <div class="process-step-content">
+            <svg class="process-step-icon" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M14 22c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="22" cy="22" r="3" fill="currentColor"/>
+            </svg>
+            <h3 class="process-step-title">Selección de Pieles</h3>
+            <p class="process-step-desc">Nuestros maestros curtidores seleccionan a mano cada piel, priorizando calidad e integridad natural sobre la uniformidad artificial.</p>
+          </div>
+        </div>
+
+        <div class="process-step" data-n="02">
+          <div class="process-step-content">
+            <svg class="process-step-icon" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <path d="M8 36L22 8l14 28" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 26h18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            <h3 class="process-step-title">Corte y Patronaje</h3>
+            <p class="process-step-desc">Cada patrón es trazado con precisión milimétrica. El corte a mano preserva las vetas naturales de la piel y minimiza el desperdicio.</p>
+          </div>
+        </div>
+
+        <div class="process-step" data-n="03">
+          <div class="process-step-content">
+            <svg class="process-step-icon" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <path d="M10 34c4-8 12-16 24-16" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="34" cy="18" r="4" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M10 10l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            <h3 class="process-step-title">Costura y Ensamble</h3>
+            <p class="process-step-desc">Los artesanos de LOEWE emplean técnicas de costura transmitidas generación a generación, garantizando durabilidad y carácter únicos.</p>
+          </div>
+        </div>
+
+        <div class="process-step" data-n="04">
+          <div class="process-step-content">
+            <svg class="process-step-icon" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <path d="M22 8v6M22 30v6M8 22h6M30 22h6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="22" cy="22" r="9" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            <h3 class="process-step-title">Control y Acabado</h3>
+            <p class="process-step-desc">Cada pieza pasa por un riguroso control de calidad antes de recibir el sello LOEWE, garantía de autenticidad y excelencia artesanal.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         JOURNAL / NOTICIAS
+    ════════════════════════════════════════════ -->
+    <section class="journal section-pad" id="journal">
+      <header class="reveal" style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+        <div>
+          <span class="section-eyebrow">Journal LOEWE</span>
+          <h2 class="section-title">Mundo &amp; <em>Cultura</em></h2>
+        </div>
+        <a href="pages/noticias.html" class="btn-ghost" style="color:var(--chocolate); border-color:var(--crema-dk);">
+          Ver todas las noticias
+        </a>
+      </header>
+
+      <div class="journal-grid">
+
+        <article class="journal-card reveal">
+          <div class="journal-img-wrap">
+            <img class="journal-img"
+                 src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=700&q=80&auto=format"
+                 alt="Desfile OI 2025 París" loading="lazy" />
+          </div>
+          <div class="journal-meta">
+            <span>Pasarela</span>
+            <span class="journal-dot"></span>
+            <span>14 Oct 2025</span>
+          </div>
+          <h3 class="journal-title">OI 2025: el regreso a la raíz en el Gran Palais de París</h3>
+          <p class="journal-excerpt">Jonathan Anderson desplegó una visión radical de la artesanía: tejidos que parecen tierra reseca, pieles que recuerdan corteza de árbol, siluetas que dialogan con el paisaje castellano.</p>
+          <a href="pages/noticias.html" class="journal-link">
+            Leer más
+            <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 4h10M7 1l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+        </article>
+
+        <article class="journal-card reveal" data-delay="100">
+          <div class="journal-img-wrap">
+            <img class="journal-img"
+                 src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=700&q=80&auto=format"
+                 alt="Exposición LOEWE Foundation" loading="lazy" />
+          </div>
+          <div class="journal-meta">
+            <span>Fundación</span>
+            <span class="journal-dot"></span>
+            <span>02 Oct 2025</span>
+          </div>
+          <h3 class="journal-title">LOEWE Foundation: el textil contemporáneo como lenguaje universal</h3>
+          <p class="journal-excerpt">La Fundación LOEWE inaugura su nueva exposición sobre el textil contemporáneo, reuniendo artistas de veinte países en torno al hilo como materia y metáfora.</p>
+          <a href="pages/noticias.html" class="journal-link">
+            Leer más
+            <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 4h10M7 1l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+        </article>
+
+        <article class="journal-card reveal" data-delay="200">
+          <div class="journal-img-wrap">
+            <img class="journal-img"
+                 src="https://images.unsplash.com/photo-1604871000636-074fa5117945?w=700&q=80&auto=format"
+                 alt="Taller de artesanía LOEWE" loading="lazy" />
+          </div>
+          <div class="journal-meta">
+            <span>Artesanía</span>
+            <span class="journal-dot"></span>
+            <span>18 Sep 2025</span>
+          </div>
+          <h3 class="journal-title">Los maestros del cuero: dentro del taller centenario de LOEWE en Madrid</h3>
+          <p class="journal-excerpt">Una visita a los talleres de la calle Jorge Juan, donde los artesanos siguen trabajando con las mismas técnicas fundacionales de 1846, ahora elevadas a conversación con el diseño del siglo XXI.</p>
+          <a href="pages/noticias.html" class="journal-link">
+            Leer más
+            <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 4h10M7 1l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         INSTAGRAM / SOCIAL
+    ════════════════════════════════════════════ -->
+    <section class="social-strip">
+      <div class="social-strip-header reveal">
+        <h2 class="section-title">@<em>loewe</em></h2>
+        <p>Sigue el universo LOEWE en Instagram</p>
+      </div>
+      <div class="insta-grid" data-stagger>
+        <div class="insta-item">
+          <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&q=75&auto=format" alt="Instagram LOEWE 1" loading="lazy" />
+          <div class="insta-item-overlay"><i class="ph ph-instagram-logo insta-icon"></i></div>
+        </div>
+        <div class="insta-item">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75&auto=format" alt="Instagram LOEWE 2" loading="lazy" />
+          <div class="insta-item-overlay"><i class="ph ph-instagram-logo insta-icon"></i></div>
+        </div>
+        <div class="insta-item">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=75&auto=format" alt="Instagram LOEWE 3" loading="lazy" />
+          <div class="insta-item-overlay"><i class="ph ph-instagram-logo insta-icon"></i></div>
+        </div>
+        <div class="insta-item">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=75&auto=format" alt="Instagram LOEWE 4" loading="lazy" />
+          <div class="insta-item-overlay"><i class="ph ph-instagram-logo insta-icon"></i></div>
+        </div>
+        <div class="insta-item">
+          <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&q=75&auto=format" alt="Instagram LOEWE 5" loading="lazy" />
+          <div class="insta-item-overlay"><i class="ph ph-instagram-logo insta-icon"></i></div>
+        </div>
+        <div class="insta-item">
+          <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=75&auto=format" alt="Instagram LOEWE 6" loading="lazy" />
+          <div class="insta-item-overlay"><i class="ph ph-instagram-logo insta-icon"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         NEWSLETTER
+    ════════════════════════════════════════════ -->
+    <section class="newsletter section-pad" id="newsletter">
+      <div class="reveal">
+        <span class="section-eyebrow">Mundo Exclusivo</span>
+        <h2 class="section-title" style="margin-bottom:20px;">El diario <em>íntimo</em><br>de LOEWE</h2>
+        <div class="divider center"></div>
+      </div>
+      <p class="section-body reveal" data-delay="80" style="text-align:center; margin:0 auto 40px;">
+        Sé el primero en conocer nuevas colecciones, eventos privados, exposiciones de la Fundación y la mirada íntima de nuestros artesanos.
+      </p>
+      <form class="nl-form reveal" data-delay="120" novalidate>
+        <input type="email" class="nl-input" placeholder="Tu dirección de correo" aria-label="Correo electrónico" required />
+        <button type="submit" class="nl-btn">Suscribirme</button>
+      </form>
+      <p class="nl-note reveal" data-delay="160">Al suscribirte aceptas recibir comunicaciones exclusivas de LOEWE. Privacidad garantizada.</p>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-top">
+
+      <div class="footer-brand-col">
+        <a href="index.html" class="footer-logo">L<span>O</span>EWE</a>
+        <p class="footer-tagline">
+          "La artesanía es el puente<br>entre el tiempo y la belleza."
+        </p>
+        <nav class="footer-social" aria-label="Redes sociales">
+          <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          <a href="#" aria-label="Twitter / X"><i class="ph ph-x-logo"></i></a>
+          <a href="#" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="ph ph-pinterest-logo"></i></a>
+          <a href="#" aria-label="YouTube"><i class="ph ph-youtube-logo"></i></a>
+        </nav>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Colecciones</p>
+        <ul class="footer-links">
+          <li><a href="pages/catalogo.html">Mujer</a></li>
+          <li><a href="pages/catalogo.html">Hombre</a></li>
+          <li><a href="pages/catalogo.html">Bolsos</a></li>
+          <li><a href="pages/catalogo.html">Calzado</a></li>
+          <li><a href="pages/catalogo.html">Accesorios</a></li>
+          <li><a href="pages/catalogo.html">Perfumería</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">La Firma</p>
+        <ul class="footer-links">
+          <li><a href="pages/historia.html">Historia</a></li>
+          <li><a href="pages/historia.html">Fundación LOEWE</a></li>
+          <li><a href="pages/historia.html">Artesanía</a></li>
+          <li><a href="pages/noticias.html">Noticias</a></li>
+          <li><a href="pages/noticias.html">Prensa</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Asistencia</p>
+        <ul class="footer-links">
+          <li><a href="pages/contacto.html">Contacto</a></li>
+          <li><a href="pages/cuenta.html">Mi Cuenta</a></li>
+          <li><a href="#">Tiendas</a></li>
+          <li><a href="#">Pedidos</a></li>
+          <li><a href="#">Devoluciones</a></li>
+          <li><a href="#">Cuidado del cuero</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 LOEWE — Todos los derechos reservados</p>
+      <nav class="footer-legal" aria-label="Legal">
+        <a href="#">Política de privacidad</a>
+        <a href="#">Términos de uso</a>
+        <a href="#">Cookies</a>
+        <a href="#">Accesibilidad</a>
+      </nav>
+      <div class="footer-country">
+        <span class="flag">🇪🇸</span>
+        <span>España · EUR €</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
