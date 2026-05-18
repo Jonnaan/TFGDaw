@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrito de Compra — LOEWE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+  <style>
+    .cart-page { background: var(--blanco); }
+    .page-hero { padding-top: calc(var(--nav-h) + 60px); padding-bottom: 60px; background: var(--crema-lt); padding-left: clamp(20px,6vw,100px); padding-right: clamp(20px,6vw,100px); }
+    .breadcrumb { font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--terracota); margin-bottom:20px; }
+    .breadcrumb a { color:var(--chocolate-lt); } .breadcrumb a:hover { color:var(--terracota); }
+    .cart-wrapper { display:grid; grid-template-columns: 1fr 380px; gap:60px; padding: 0 clamp(20px,6vw,100px) clamp(60px,8vw,120px); }
+    @media (max-width: 768px) { .cart-wrapper { grid-template-columns: 1fr; gap:40px; } }
+
+    .cart-items { display:flex; flex-direction:column; gap:24px; }
+    .cart-item { display:grid; grid-template-columns: 120px 1fr 80px; gap:24px; padding:24px; border:1px solid var(--crema-dk); border-radius:2px; }
+    .cart-item img { width:100%; aspect-ratio:1; object-fit:cover; }
+    .cart-item-info { display:flex; flex-direction:column; justify-content:space-between; }
+    .cart-item-name { font-weight:600; font-size:14px; color:var(--chocolate); }
+    .cart-item-category { font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--chocolate-lt); margin-top:8px; }
+    .cart-item-price { font-weight:600; color:var(--chocolate); }
+    .cart-item-qty { display:flex; align-items:center; gap:12px; margin-top:8px; }
+    .qty-btn { width:28px; height:28px; border:1px solid var(--crema-dk); background:transparent; cursor:pointer; font-size:12px; }
+    .qty-btn:hover { background:var(--crema-lt); }
+    .qty-input { width:40px; text-align:center; border:1px solid var(--crema-dk); padding:4px; font-size:12px; }
+    .cart-remove { background:none; border:none; cursor:pointer; color:var(--terracota); font-size:16px; padding:0; }
+
+    .cart-empty { text-align:center; padding:60px 40px; }
+    .cart-empty i { font-size:48px; color:var(--crema-dk); margin-bottom:20px; display:block; }
+    .cart-empty h3 { font-size:18px; color:var(--chocolate); margin-bottom:12px; }
+    .cart-empty p { color:var(--chocolate-lt); margin-bottom:32px; }
+
+    .cart-summary { position:sticky; top:120px; border:1px solid var(--crema-dk); padding:32px; }
+    .summary-row { display:flex; justify-content:space-between; font-size:14px; margin-bottom:16px; }
+    .summary-total { display:flex; justify-content:space-between; font-size:16px; font-weight:600; border-top:1px solid var(--crema-dk); padding-top:16px; margin-top:16px; }
+    .checkout-btn { width:100%; padding:14px; background:var(--chocolate); color:white; border:none; font-weight:600; font-size:14px; cursor:pointer; margin-top:24px; letter-spacing:.05em; }
+    .checkout-btn:hover { background:var(--chocolate-lt); }
+    .continue-shopping { width:100%; padding:14px; background:transparent; border:1px solid var(--chocolate); color:var(--chocolate); font-weight:600; font-size:14px; cursor:pointer; margin-top:12px; }
+    .continue-shopping:hover { background:var(--crema-lt); }
+
+    .shipping-info { font-size:12px; color:var(--chocolate-lt); margin-top:20px; padding:12px; background:var(--crema-lt); border-radius:2px; }
+    .coupon-section { margin-top:32px; padding-top:24px; border-top:1px solid var(--crema-dk); }
+    .coupon-input { width:100%; padding:10px; border:1px solid var(--crema-dk); font-size:12px; }
+    .coupon-btn { width:100%; padding:10px; background:var(--crema-lt); border:1px solid var(--crema-dk); margin-top:8px; cursor:pointer; font-size:12px; }
+  </style>
+</head>
+<body class="cart-page">
+
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <nav class="site-nav scrolled" role="navigation">
+    <a href="../index.html" class="nav-logo">L<span>O</span>EWE</a>
+    <ul class="nav-links">
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="historia.html">La Firma</a></li>
+      <li><a href="noticias.html">Noticias</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" aria-label="Buscar"><i class="ph ph-magnifying-glass"></i></button>
+      <a href="cuenta.html" class="nav-icon-btn" aria-label="Mi Cuenta"><i class="ph ph-user"></i></a>
+      <button class="nav-icon-btn" aria-label="Favoritos"><i class="ph ph-heart"></i></button>
+      <a href="carrito.html" class="nav-icon-btn" style="color:var(--terracota);" aria-label="Carrito"><i class="ph ph-shopping-bag"></i></a>
+      <button class="nav-burger" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu">
+    <a href="../index.html">Inicio</a><div class="mobile-menu-line"></div>
+    <a href="catalogo.html">Catálogo</a><div class="mobile-menu-line"></div>
+    <a href="historia.html">La Firma</a><div class="mobile-menu-line"></div>
+    <a href="noticias.html">Noticias</a><div class="mobile-menu-line"></div>
+    <a href="contacto.html">Contacto</a>
+  </div>
+
+  <main>
+    <div class="page-hero">
+      <p class="breadcrumb"><a href="../index.html">Inicio</a> &nbsp;/&nbsp; Carrito de Compra</p>
+      <h1 class="section-title">Tu Bolsa <em>de Compra</em></h1>
+    </div>
+
+    <div class="cart-wrapper">
+      <!-- Items carrito -->
+      <div>
+        <div class="cart-items" id="cartItems">
+          <!-- Items se cargan aquí dinámicamente -->
+          <div class="cart-empty">
+            <i class="ph ph-shopping-bag" aria-hidden="true"></i>
+            <h3>Tu carrito está vacío</h3>
+            <p>Descubre nuestras colecciones y añade productos a tu bolsa de compra.</p>
+            <a href="catalogo.html" class="btn-primary" style="display:inline-flex; margin-top:12px;">
+              <span>Ir al Catálogo</span>
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h12M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resumen de pedido -->
+      <aside class="cart-summary" id="cartSummary">
+        <h2 style="font-size:14px; font-weight:600; margin-bottom:20px; text-transform:uppercase; letter-spacing:.05em;">Resumen</h2>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="subtotal">0,00 €</span>
+        </div>
+        <div class="summary-row">
+          <span>Envío</span>
+          <span id="shipping">Gratis</span>
+        </div>
+        <div class="summary-row">
+          <span>Impuestos</span>
+          <span id="taxes">0,00 €</span>
+        </div>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="total">0,00 €</span>
+        </div>
+
+        <button class="checkout-btn">Proceder al Pago</button>
+        <a href="catalogo.html" class="continue-shopping">Continuar Comprando</a>
+
+        <div class="coupon-section">
+          <label style="font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--chocolate-lt);">Código de descuento</label>
+          <input type="text" class="coupon-input" placeholder="Ingresa tu código" aria-label="Código de descuento">
+          <button class="coupon-btn">Aplicar</button>
+        </div>
+
+        <div class="shipping-info">
+          <strong>Envío gratis</strong> en pedidos superiores a 200 € en España.
+        </div>
+      </aside>
+    </div>
+
+    <!-- Productos relacionados -->
+    <section style="padding: clamp(60px,8vw,120px) clamp(20px,6vw,100px); border-top:1px solid var(--crema-dk); margin-top:60px;">
+      <header style="margin-bottom:40px;">
+        <span class="section-eyebrow">Te Puede Interesar</span>
+        <h2 class="section-title">Productos <em>Recomendados</em></h2>
+      </header>
+
+      <div class="products-grid" data-stagger>
+        <article class="product-card">
+          <div class="product-img-wrap">
+            <img class="product-img" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80&auto=format" alt="Accesorios LOEWE" loading="lazy" />
+            <button class="product-wishlist" aria-label="Favoritos"><i class="ph ph-heart"></i></button>
+            <button class="product-quick-add">Añadir a la Bolsa</button>
+          </div>
+          <div class="product-info">
+            <p class="product-category">Accesorios</p>
+            <h3 class="product-name">Correa Anagram Leather</h3>
+            <p class="product-price">420 €</p>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img-wrap">
+            <img class="product-img" src="https://images.unsplash.com/photo-1525904097878-94fb15835963?w=500&q=80&auto=format" alt="Perfumería LOEWE" loading="lazy" />
+            <button class="product-wishlist" aria-label="Favoritos"><i class="ph ph-heart"></i></button>
+            <button class="product-quick-add">Añadir a la Bolsa</button>
+          </div>
+          <div class="product-info">
+            <p class="product-category">Perfumería</p>
+            <h3 class="product-name">Agua de Colonia Paula</h3>
+            <p class="product-price">185 €</p>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img-wrap">
+            <img class="product-img" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500&q=80&auto=format" alt="Gafas de sol" loading="lazy" />
+            <button class="product-wishlist" aria-label="Favoritos"><i class="ph ph-heart"></i></button>
+            <button class="product-quick-add">Añadir a la Bolsa</button>
+          </div>
+          <div class="product-info">
+            <p class="product-category">Accesorios</p>
+            <h3 class="product-name">Gafas Anagrama Tortuga</h3>
+            <p class="product-price">385 €</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <a href="../index.html" class="footer-logo">L<span>O</span>EWE</a>
+        <p class="footer-tagline">"La artesanía es el puente<br>entre el tiempo y la belleza."</p>
+        <nav class="footer-social">
+          <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          <a href="#" aria-label="X"><i class="ph ph-x-logo"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="ph ph-pinterest-logo"></i></a>
+          <a href="#" aria-label="YouTube"><i class="ph ph-youtube-logo"></i></a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-col-title">Colecciones</p>
+        <ul class="footer-links">
+          <li><a href="catalogo.html">Mujer</a></li>
+          <li><a href="catalogo.html">Hombre</a></li>
+          <li><a href="catalogo.html">Bolsos</a></li>
+          <li><a href="catalogo.html">Calzado</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">La Firma</p>
+        <ul class="footer-links">
+          <li><a href="historia.html">Historia</a></li>
+          <li><a href="noticias.html">Noticias</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Asistencia</p>
+        <ul class="footer-links">
+          <li><a href="cuenta.html">Mi Cuenta</a></li>
+          <li><a href="#">Tiendas</a></li>
+          <li><a href="#">Devoluciones</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 LOEWE — Todos los derechos reservados</p>
+      <nav class="footer-legal">
+        <a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Cookies</a>
+      </nav>
+      <div class="footer-country"><span class="flag">🇪🇸</span><span>España · EUR €</span></div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

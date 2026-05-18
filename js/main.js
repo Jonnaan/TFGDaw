@@ -9,13 +9,24 @@ const qs  = (sel, ctx = document) => ctx.querySelector(sel);
 const qsa = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
 /* ============================================================
-   LOADER
+   LOADER — solo aparece una vez por sesión
    ============================================================ */
 (function initLoader() {
   const loader = qs('#loader');
   if (!loader) return;
+
+  // Si ya se mostró en esta sesión, ocultamos inmediatamente
+  if (sessionStorage.getItem('loewe_loaded')) {
+    loader.style.transition = 'none';
+    loader.classList.add('hidden');
+    return;
+  }
+
   window.addEventListener('load', () => {
-    setTimeout(() => loader.classList.add('hidden'), 1600);
+    setTimeout(() => {
+      loader.classList.add('hidden');
+      sessionStorage.setItem('loewe_loaded', '1');
+    }, 1600);
   });
 })();
 

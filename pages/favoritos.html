@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis Favoritos — LOEWE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+  <style>
+    /* ── Favorites Page Layout ── */
+    .favorites-root {
+      min-height: 100dvh;
+      background: var(--crema-lt);
+      padding-top: var(--nav-h);
+    }
+
+    .favorites-hero {
+      padding: clamp(40px, 6vw, 80px) clamp(20px, 6vw, 100px);
+      background: var(--blanco);
+      border-bottom: 1px solid var(--crema-dk);
+      text-align: center;
+    }
+    .favorites-hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 5.5vw, 72px);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -.01em;
+      color: var(--chocolate);
+      margin-bottom: 12px;
+    }
+    .favorites-hero-title em { font-style: italic; }
+    .favorites-hero-sub {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--terracota);
+      margin-bottom: 20px;
+    }
+    .favorites-hero-desc {
+      font-size: clamp(13px, 1.4vw, 16px);
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--chocolate-lt);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .favorites-main {
+      padding: clamp(40px, 6vw, 80px) clamp(20px, 6vw, 100px);
+    }
+
+    /* ── Favorites Grid ── */
+    .favorites-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+      gap: clamp(16px, 2.5vw, 32px);
+      margin-bottom: 60px;
+    }
+
+    .favorite-card {
+      background: var(--blanco);
+      position: relative;
+      animation: fadeIn .6s var(--ease-expo);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .favorite-img-wrap {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      background: var(--crema);
+    }
+    .favorite-img {
+      height: 100%;
+      transition: transform 1s var(--ease-expo);
+      filter: saturate(.88);
+    }
+    .favorite-card:hover .favorite-img {
+      transform: scale(1.05);
+      filter: saturate(1);
+    }
+
+    .favorite-remove-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 2;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--terracota);
+      color: var(--blanco);
+      border-radius: 50%;
+      font-size: 16px;
+      transition: all .3s;
+      border: none;
+      cursor: pointer;
+    }
+    .favorite-remove-btn:hover {
+      background: var(--terracota-dk);
+      transform: scale(1.08);
+    }
+
+    .favorite-quick-add {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(62,39,35,.88);
+      color: var(--crema);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      padding: 14px;
+      text-align: center;
+      transform: translateY(100%);
+      transition: transform .4s var(--ease-expo);
+      border: none;
+      cursor: pointer;
+    }
+    .favorite-card:hover .favorite-quick-add { transform: none; }
+
+    .favorite-info {
+      padding: 18px 18px 22px;
+    }
+    .favorite-category {
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--terracota);
+      margin-bottom: 6px;
+    }
+    .favorite-name {
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 1.6vw, 20px);
+      font-weight: 400;
+      color: var(--chocolate);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .favorite-price {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--chocolate-lt);
+      letter-spacing: .05em;
+    }
+
+    /* ── Empty State ── */
+    .favorites-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 80px 40px;
+      background: var(--blanco);
+      border-radius: 2px;
+      text-align: center;
+    }
+    .favorites-empty-icon {
+      font-size: 64px;
+      color: var(--crema-dk);
+    }
+    .favorites-empty-title {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 3vw, 36px);
+      font-style: italic;
+      color: var(--chocolate);
+      margin: 0;
+    }
+    .favorites-empty-text {
+      font-size: 14px;
+      color: var(--chocolate-lt);
+      max-width: 360px;
+      margin: 0;
+    }
+    .favorites-empty .btn-primary {
+      margin-top: 12px;
+    }
+
+    /* ── Filter Bar ── */
+    .favorites-filter {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .filter-btn {
+      padding: 9px 20px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--chocolate);
+      border: 1px solid var(--crema-dk);
+      background: transparent;
+      transition: all .3s;
+      cursor: pointer;
+      border-radius: 1px;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--chocolate);
+      color: var(--crema);
+      border-color: var(--chocolate);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .favorites-grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+      }
+      .favorite-remove-btn {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav class="site-nav scrolled">
+    <a href="../index.html" class="nav-logo">L<span>O</span>EWE</a>
+    <ul class="nav-links">
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="historia.html">La Firma</a></li>
+      <li><a href="noticias.html">Noticias</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" aria-label="Buscar"><i class="ph ph-magnifying-glass"></i></button>
+      <a href="cuenta.html" class="nav-icon-btn" aria-label="Mi Cuenta"><i class="ph ph-user"></i></a>
+      <a href="favoritos.html" class="nav-icon-btn" style="color:var(--terracota)" aria-label="Favoritos"><i class="ph ph-heart"></i></a>
+      <button class="nav-icon-btn" aria-label="Bolsa"><i class="ph ph-shopping-bag"></i></button>
+      <button class="nav-burger" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <a href="../index.html">Inicio</a><div class="mobile-menu-line"></div>
+    <a href="catalogo.html">Catálogo</a><div class="mobile-menu-line"></div>
+    <a href="historia.html">La Firma</a><div class="mobile-menu-line"></div>
+    <a href="noticias.html">Noticias</a><div class="mobile-menu-line"></div>
+    <a href="contacto.html">Contacto</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="favorites-root">
+
+    <!-- Hero Section -->
+    <div class="favorites-hero">
+      <p class="favorites-hero-sub">Tu espacio personalizado</p>
+      <h1 class="favorites-hero-title">Mis <em>Favoritos</em></h1>
+      <p class="favorites-hero-desc">Explora tu colección de artículos guardados. Añade a tu carrito o descubre similares en nuestro catálogo.</p>
+    </div>
+
+    <!-- Main Content -->
+    <main class="favorites-main">
+
+      <!-- Filter Buttons -->
+      <div class="favorites-filter">
+        <button class="filter-btn active" data-filter="all">Todo</button>
+        <button class="filter-btn" data-filter="bolsos">Bolsos</button>
+        <button class="filter-btn" data-filter="zapatos">Calzado</button>
+        <button class="filter-btn" data-filter="ready">Ready-to-Wear</button>
+        <button class="filter-btn" data-filter="accesorios">Accesorios</button>
+      </div>
+
+      <!-- Favorites Grid -->
+      <div class="favorites-grid" id="favoritesGrid">
+
+        <article class="favorite-card" data-category="bolsos">
+          <div class="favorite-img-wrap">
+            <img class="favorite-img"
+                 src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&q=80&auto=format"
+                 alt="Bolso Puzzle Small Terracota"
+                 loading="lazy" />
+            <button class="favorite-remove-btn" aria-label="Eliminar de favoritos" title="Quitar de favoritos">
+              <i class="ph ph-heart-fill"></i>
+            </button>
+            <button class="favorite-quick-add" aria-label="Añadir a la bolsa">Añadir a la Bolsa</button>
+          </div>
+          <div class="favorite-info">
+            <p class="favorite-category">Bolsos</p>
+            <h3 class="favorite-name">Puzzle Small Bag</h3>
+            <p class="favorite-price">2.350 €</p>
+          </div>
+        </article>
+
+        <article class="favorite-card" data-category="bolsos">
+          <div class="favorite-img-wrap">
+            <img class="favorite-img"
+                 src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600&q=80&auto=format"
+                 alt="Bolso Gate Pequeño"
+                 loading="lazy" />
+            <button class="favorite-remove-btn" aria-label="Eliminar de favoritos" title="Quitar de favoritos">
+              <i class="ph ph-heart-fill"></i>
+            </button>
+            <button class="favorite-quick-add">Añadir a la Bolsa</button>
+          </div>
+          <div class="favorite-info">
+            <p class="favorite-category">Bolsos</p>
+            <h3 class="favorite-name">Gate Small Bag</h3>
+            <p class="favorite-price">1.850 €</p>
+          </div>
+        </article>
+
+        <article class="favorite-card" data-category="zapatos">
+          <div class="favorite-img-wrap">
+            <img class="favorite-img"
+                 src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&q=80&auto=format"
+                 alt="Zapatos artesanales"
+                 loading="lazy" />
+            <button class="favorite-remove-btn" aria-label="Eliminar de favoritos" title="Quitar de favoritos">
+              <i class="ph ph-heart-fill"></i>
+            </button>
+            <button class="favorite-quick-add">Añadir a la Bolsa</button>
+          </div>
+          <div class="favorite-info">
+            <p class="favorite-category">Calzado</p>
+            <h3 class="favorite-name">Derby Flow Leather</h3>
+            <p class="favorite-price">980 €</p>
+          </div>
+        </article>
+
+        <article class="favorite-card" data-category="accesorios">
+          <div class="favorite-img-wrap">
+            <img class="favorite-img"
+                 src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80&auto=format"
+                 alt="Gafas de sol LOEWE"
+                 loading="lazy" />
+            <button class="favorite-remove-btn" aria-label="Eliminar de favoritos" title="Quitar de favoritos">
+              <i class="ph ph-heart-fill"></i>
+            </button>
+            <button class="favorite-quick-add">Añadir a la Bolsa</button>
+          </div>
+          <div class="favorite-info">
+            <p class="favorite-category">Accesorios</p>
+            <h3 class="favorite-name">Gafas Anagram Acetato</h3>
+            <p class="favorite-price">350 €</p>
+          </div>
+        </article>
+
+        <article class="favorite-card" data-category="bolsos">
+          <div class="favorite-img-wrap">
+            <img class="favorite-img"
+                 src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=600&q=80&auto=format"
+                 alt="Bolso Hammock"
+                 loading="lazy" />
+            <button class="favorite-remove-btn" aria-label="Eliminar de favoritos" title="Quitar de favoritos">
+              <i class="ph ph-heart-fill"></i>
+            </button>
+            <button class="favorite-quick-add">Añadir a la Bolsa</button>
+          </div>
+          <div class="favorite-info">
+            <p class="favorite-category">Bolsos</p>
+            <h3 class="favorite-name">Hammock Small Leather</h3>
+            <p class="favorite-price">2.100 €</p>
+          </div>
+        </article>
+
+        <article class="favorite-card" data-category="ready">
+          <div class="favorite-img-wrap">
+            <img class="favorite-img"
+                 src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&q=80&auto=format"
+                 alt="Chaqueta Anagram"
+                 loading="lazy" />
+            <button class="favorite-remove-btn" aria-label="Eliminar de favoritos" title="Quitar de favoritos">
+              <i class="ph ph-heart-fill"></i>
+            </button>
+            <button class="favorite-quick-add">Añadir a la Bolsa</button>
+          </div>
+          <div class="favorite-info">
+            <p class="favorite-category">Ready-to-Wear</p>
+            <h3 class="favorite-name">Chaqueta Anagram Jacquard</h3>
+            <p class="favorite-price">3.200 €</p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Empty State (Hidden by default) -->
+      <div class="favorites-empty" id="favoritesEmpty" style="display: none;">
+        <i class="ph ph-heart favorites-empty-icon"></i>
+        <h2 class="favorites-empty-title">Aún no tienes favoritos</h2>
+        <p class="favorites-empty-text">Empieza a guardar tus productos favoritos. Haz clic en el corazón en cualquier artículo del catálogo.</p>
+        <a href="catalogo.html" class="btn-primary">
+          <span>Explorar Catálogo</span>
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h12M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <a href="../index.html" class="footer-logo">L<span>O</span>EWE</a>
+        <p class="footer-tagline">
+          "La artesanía es el puente<br>entre el tiempo y la belleza."
+        </p>
+        <nav class="footer-social" aria-label="Redes sociales">
+          <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          <a href="#" aria-label="Twitter / X"><i class="ph ph-x-logo"></i></a>
+          <a href="#" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="ph ph-pinterest-logo"></i></a>
+          <a href="#" aria-label="YouTube"><i class="ph ph-youtube-logo"></i></a>
+        </nav>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Colecciones</p>
+        <ul class="footer-links">
+          <li><a href="catalogo.html">Mujer</a></li>
+          <li><a href="catalogo.html">Hombre</a></li>
+          <li><a href="catalogo.html">Bolsos</a></li>
+          <li><a href="catalogo.html">Calzado</a></li>
+          <li><a href="catalogo.html">Accesorios</a></li>
+          <li><a href="catalogo.html">Perfumería</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">La Firma</p>
+        <ul class="footer-links">
+          <li><a href="historia.html">Historia</a></li>
+          <li><a href="historia.html">Fundación LOEWE</a></li>
+          <li><a href="historia.html">Artesanía</a></li>
+          <li><a href="noticias.html">Noticias</a></li>
+          <li><a href="noticias.html">Prensa</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Asistencia</p>
+        <ul class="footer-links">
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="cuenta.html">Mi Cuenta</a></li>
+          <li><a href="#">Tiendas</a></li>
+          <li><a href="#">Pedidos</a></li>
+          <li><a href="#">Devoluciones</a></li>
+          <li><a href="#">Cuidado del cuero</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 LOEWE — Todos los derechos reservados</p>
+      <nav class="footer-legal" aria-label="Legal">
+        <a href="#">Política de privacidad</a>
+        <a href="#">Términos de uso</a>
+        <a href="#">Cookies</a>
+        <a href="#">Accesibilidad</a>
+      </nav>
+      <div class="footer-country">
+        <span class="flag">🇪🇸</span>
+        <span>España · EUR €</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    /* ── Favorites Filter ── */
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const favoriteCards = document.querySelectorAll('.favorite-card');
+    const favoritesGrid = document.getElementById('favoritesGrid');
+    const favoritesEmpty = document.getElementById('favoritesEmpty');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        let visibleCount = 0;
+
+        favoriteCards.forEach(card => {
+          const category = card.dataset.category;
+          const show = filter === 'all' || category === filter;
+          card.style.display = show ? 'block' : 'none';
+          if (show) visibleCount++;
+        });
+
+        // Show/hide empty state
+        favoritesEmpty.style.display = visibleCount === 0 ? 'flex' : 'none';
+      });
+    });
+
+    /* ── Remove from Favorites ── */
+    document.querySelectorAll('.favorite-remove-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const card = btn.closest('.favorite-card');
+        card.style.animation = 'fadeOut .3s var(--ease-expo)';
+        setTimeout(() => {
+          card.remove();
+          // Check if grid is empty
+          const remaining = document.querySelectorAll('.favorite-card').length;
+          if (remaining === 0) {
+            favoritesEmpty.style.display = 'flex';
+            favoritesGrid.style.display = 'none';
+          }
+          showToastGlobal('Artículo eliminado de favoritos');
+        }, 300);
+      });
+    });
+
+    /* ── Add to Bag ── */
+    document.querySelectorAll('.favorite-quick-add').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const card = btn.closest('.favorite-card');
+        const name = card.querySelector('.favorite-name').textContent;
+        showToastGlobal(`${name} añadido a la bolsa`);
+      });
+    });
+
+    /* ── Toast Notification ── */
+    function showToastGlobal(msg) {
+      let t = document.querySelector('.toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.className = 'toast';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    /* ── Add animation keyframe ── */
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fadeOut {
+        from { opacity: 1; transform: none; }
+        to { opacity: 0; transform: translateY(-12px); }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
